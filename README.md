@@ -26,6 +26,8 @@ LangChain, DeepSeek-R1, ChromaDB, Streamlit을 사용한 멀티턴 RAG 챗봇 �
 │   └── 2040_seoul_plan.pdf
 ├── sample_docs/
 │   └── global_education_program.md
+├── scripts/
+│   └── run.sh
 ├── .env.example
 ├── requirements.txt
 └── README.md
@@ -33,14 +35,24 @@ LangChain, DeepSeek-R1, ChromaDB, Streamlit을 사용한 멀티턴 RAG 챗봇 �
 
 ## 실행 방법
 
-한 번에 실행하려면 아래 스크립트를 사용합니다.
+### 스크립트로 한 번에 실행
+
+아래 명령어 하나로 가상환경 생성, 패키지 설치, Ollama 서버 확인, 모델 다운로드, Streamlit 실행까지 처리할 수 있습니다.
 
 ```bash
 chmod +x scripts/run.sh
 ./scripts/run.sh
 ```
 
-스크립트는 가상환경 생성, 패키지 설치, Ollama 서버 실행 확인, 모델 다운로드, Streamlit 실행을 순서대로 처리합니다.
+실행 후 터미널에 표시되는 Streamlit 주소로 접속하면 됩니다. 기본 주소는 `http://localhost:8501`입니다.
+
+기본 모델은 빠른 실행을 위해 `deepseek-r1:1.5b`로 설정되어 있습니다. 다른 DeepSeek-R1 모델을 쓰고 싶으면 아래처럼 실행할 수 있습니다.
+
+```bash
+DEEPSEEK_MODEL=deepseek-r1:7b ./scripts/run.sh
+```
+
+### 수동 실행
 
 수동으로 실행하려면 아래 순서를 따릅니다.
 
